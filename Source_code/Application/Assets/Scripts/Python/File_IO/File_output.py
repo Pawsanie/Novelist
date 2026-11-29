@@ -7,7 +7,7 @@ Contains code responsible for file output.
 """
 
 
-class FileLoader(SingletonPattern):
+class FileLander(SingletonPattern):
     """
     Responsible for file output.
     """
@@ -15,11 +15,11 @@ class FileLoader(SingletonPattern):
         # Path attributes:
         self.__root_path: str = get_root_path()
 
-    def ini_load(
+    def ini_land(
             self,
             file_name: str,
             data: dict
-    ) -> dict:
+    ):
         """
         Land INI config file.
         :param file_name: File name without file format.
@@ -38,7 +38,7 @@ class FileLoader(SingletonPattern):
                     ...
                 }
         """
-        return ini_output_internal(
+        ini_output_internal(
 
             path=f"{self.__root_path}"
             f"{
