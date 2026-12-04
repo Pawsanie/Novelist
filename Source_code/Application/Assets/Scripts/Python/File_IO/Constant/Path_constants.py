@@ -16,14 +16,14 @@ ROOT_PATH: str = abspath(__file__) \
 INI_PATH_PART: str = join(
     *(
             "Scripts", "INI"
-        )
     )
+)
 FONT_PATH_PART: str = "Localisation"
 JSON_PATH_PART: str = join(
     *(
             "Scripts", "Json"
-        )
     )
+)
 
 __all__: tuple[str] = (
     name
