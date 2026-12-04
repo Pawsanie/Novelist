@@ -5,7 +5,7 @@ Contains code responsible for file path constants code.
 """
 
 ROOT_PATH: str = abspath(__file__) \
-        .replace(
+    .replace(
         join(
             *(
                 'Scripts', 'Python', 'Loader', 'Constant', 'File_formats_constants.py'
@@ -14,16 +14,16 @@ ROOT_PATH: str = abspath(__file__) \
         ''
     )
 INI_PATH_PART: str = join(
-                    *(
-                        "Scripts", "INI"
-                    )
-                )
+    *(
+            "Scripts", "INI"
+        )
+    )
 FONT_PATH_PART: str = "Localisation"
 JSON_PATH_PART: str = join(
-                    *(
-                        "Scripts", "Json"
-                    )
-                )
+    *(
+            "Scripts", "Json"
+        )
+    )
 
 __all__: tuple[str] = (
     name
