@@ -75,10 +75,10 @@ class FileLoader(SingletonPattern):
             f"{ROOT_PATH}"
             f"{
                 join(
-                    *[
+                    *(
                         INI_PATH_PART,
                         file_name
-                    ]
+                    )
                 )
             }"
             f".{
@@ -134,12 +134,12 @@ class FileLoader(SingletonPattern):
             f"{ROOT_PATH}"
             f"{
                 join(
-                    *[
+                    *(
                         Localisation_PATH_PART, 
                         self._convert_path(
                             path
                         )
-                    ]
+                    )
                 )
             }.{
                 CSV_FORMAT
@@ -162,13 +162,13 @@ class FileLoader(SingletonPattern):
                     ROOT_PATH
                 }{
                     join(
-                        *[
+                        *(
                             "Images" if type(path) is not str 
                             else "", 
                             self._convert_path(
                                 path
                             )
-                          ]
+                        )
                     )
                  }.{
                     self.__image_formats[
@@ -200,11 +200,11 @@ class FileLoader(SingletonPattern):
                     ROOT_PATH
                 }{
                     join(
-                        *[
+                        *(
                             "Sounds" if type(path) is not str 
                             else "", 
                             self._convert_path(path)
-                        ]
+                        )
                     )
                  }.{
                     self.__sound_formats[
@@ -228,12 +228,12 @@ class FileLoader(SingletonPattern):
                     ROOT_PATH
                 }{
                     join(
-                        *[
+                        *(
                             FONT_PATH_PART, 
                             self._convert_path(
                                 path
                             )
-                        ]
+                        )
                     )
                 }.{
                     TTF_FORMAT
