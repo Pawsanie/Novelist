@@ -9,10 +9,23 @@ from .Backend import (
     load_sound
 )
 from .Internal import (
-    get_root_path,
     json_load_internal,
     csv_load_internal,
     ini_load_internal
+)
+from .Constant import (
+    ROOT_PATH,
+    INI_PATH_PART,
+    FONT_PATH_PART,
+    Localisation_PATH_PART,
+    JSON_PATH_PART,
+    JSON_FORMAT,
+    CSV_FORMAT,
+    INI_FORMAT,
+    MPEG3_FORMAT,
+    PNG_FORMAT,
+    JPG_FORMAT,
+    TTF_FORMAT
 )
 """
 Contains code responsible for assets load.
@@ -24,42 +37,33 @@ class FileLoader(SingletonPattern):
     Responsible for assets load.
     """
     def __init__(self):
-        # Path attributes:
-        self.__root_path: str = get_root_path()
-
-        # File formats settings:
-        self.__json_format: str = "json"
-        self.__font_format: str = "TTF"
-        self.__table_format: str = "csv"
-        self.__ini_format: str = "ini"
-
         self.__sound_formats: dict[str, str] = {
-            "Voice": "mp3",
-            "Music": "mp3",
-            "Effects": "mp3"
+            "Voice": MPEG3_FORMAT,
+            "Music": MPEG3_FORMAT,
+            "Effects": MPEG3_FORMAT
         }
 
         self.__image_formats: dict[str, dict[str, str | bool]] = {
             "Characters": {
-                "file_format": "png",
+                "file_format": PNG_FORMAT,
                 "alpha_chanel": True
             },
             "User_Interface": {
-                "file_format": "png",
+                "file_format": PNG_FORMAT,
                 "alpha_chanel": True
             },
             "Backgrounds": {
-                "file_format": "jpg",
+                "file_format": JPG_FORMAT,
                 "alpha_chanel": False
             },
             "Saves": {
-                "file_format": "png",
+                "file_format": PNG_FORMAT,
                 "alpha_chanel": False
             }
         }
 
+    @staticmethod
     def ini_load(
-            self,
             file_name: str
     ) -> dict:
         """
@@ -68,22 +72,23 @@ class FileLoader(SingletonPattern):
         """
         return ini_load_internal(
 
-            f"{self.__root_path}"
+            f"{ROOT_PATH}"
             f"{
                 join(
                     *[
-                        "Scripts",
-                        "INI",
+                        INI_PATH_PART,
                         file_name
                     ]
                 )
             }"
-            f".{self.__ini_format}"
+            f".{
+                INI_FORMAT
+            }"
 
         )
 
+    @staticmethod
     def json_load(
-            self,
             path_list: list[str] | tuple[str] | None = None,
             *,
             absolute_path: str | None = None
@@ -95,14 +100,21 @@ class FileLoader(SingletonPattern):
         """
         return json_load_internal(
 
-            f"{self.__root_path}"
+            f"{
+                join(
+                    *(
+                        ROOT_PATH, 
+                        JSON_PATH_PART
+                    )
+                )
+            }"
             f"{join(*path_list)}"
-            f".{self.__json_format}"
+            f".{JSON_FORMAT}"
             if type(absolute_path) is not str
 
             else
             f"{absolute_path}"
-            f".{self.__json_format}"
+            f".{JSON_FORMAT}"
 
         )
 
@@ -119,19 +131,18 @@ class FileLoader(SingletonPattern):
                      Or path to file without root path as string.
         """
         return csv_load_internal(
+            f"{ROOT_PATH}"
             f"{
-                self.__root_path
-            }{
                 join(
                     *[
-                        "Localisation", 
+                        Localisation_PATH_PART, 
                         self._convert_path(
                             path
                         )
                     ]
                 )
             }.{
-                self.__table_format
+                CSV_FORMAT
             }"
         )
 
@@ -148,7 +159,7 @@ class FileLoader(SingletonPattern):
         """
         return load_texture(
             path=f"{
-                    self.__root_path
+                    ROOT_PATH
                 }{
                     join(
                         *[
@@ -186,7 +197,7 @@ class FileLoader(SingletonPattern):
         """
         return load_sound(
             path=f"{
-                    self.__root_path
+                    ROOT_PATH
                 }{
                     join(
                         *[
@@ -214,18 +225,18 @@ class FileLoader(SingletonPattern):
         """
         return load_font(
             path=f"{
-                    self.__root_path
+                    ROOT_PATH
                 }{
                     join(
                         *[
-                            'Fonts', 
+                            FONT_PATH_PART, 
                             self._convert_path(
                                 path
                             )
                         ]
                     )
                 }.{
-                    self.__font_format
+                    TTF_FORMAT
                 }",
             size=size
         )

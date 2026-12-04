@@ -6,7 +6,6 @@ Contains code responsible for file formats constants code.
 
 # Text formats:
 JSON_FORMAT: str = "json"
-FONT_FORMAT: str = "TTF"
 CSV_FORMAT: str = "csv"
 INI_FORMAT: str = "ini"
 
@@ -16,6 +15,9 @@ MPEG3_FORMAT: str = "mp3"
 # Image formats:
 PNG_FORMAT: str = "png"
 JPG_FORMAT: str = "jpg"
+
+# Fonts formats:
+TTF_FORMAT: str = "TTF"
 
 __all__: tuple[str] = (
     name
