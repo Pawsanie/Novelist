@@ -1,6 +1,6 @@
 from copy import deepcopy
 """
-Contains code responsible for file formats code.
+Contains code responsible for file formats constants code.
 """
 
 
@@ -8,6 +8,7 @@ Contains code responsible for file formats code.
 JSON_FORMAT: str = "json"
 FONT_FORMAT: str = "TTF"
 TABLE_FORMAT: str = "csv"
+INI_FORMAT: str = "ini"
 
 # Sound formats:
 MPEG3_FORMAT: str = "mp3"
