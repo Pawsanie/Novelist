@@ -1,7 +1,8 @@
 from os.path import join
 
 from ..Fundamentals.Patterns import SingletonPattern
-from .Internal import get_root_path, ini_output_internal
+from .Internal import ini_output_internal
+from .Constant import ROOT_PATH, INI_PATH_PART, INI_FORMAT, JPG_FORMAT
 """
 Contains code responsible for file output.
 """
@@ -11,12 +12,9 @@ class FileLander(SingletonPattern):
     """
     Responsible for file output.
     """
-    def __init__(self):
-        # Path attributes:
-        self.__root_path: str = get_root_path()
-
+    @staticmethod
     def ini_land(
-            self,
+            *,
             file_name: str,
             data: dict
     ):
@@ -40,17 +38,18 @@ class FileLander(SingletonPattern):
         """
         ini_output_internal(
 
-            path=f"{self.__root_path}"
+            path=f"{ROOT_PATH}"
             f"{
                 join(
                     *[
-                        "Scripts",
-                        "INI",
+                        INI_PATH_PART,
                         file_name
                     ]
                 )
             }"
-            f".{self.__ini_format}",
+            f".{
+                INI_FORMAT
+            }",
             data=data
 
         )
