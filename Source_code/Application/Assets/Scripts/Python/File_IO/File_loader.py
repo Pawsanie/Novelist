@@ -229,6 +229,7 @@ class FileLoader(SingletonPattern):
         :param size: The size at which the Font will be baked.
         """
         return load_font(
+
             path=f"{
                     ROOT_PATH
                 }{
@@ -242,6 +243,7 @@ class FileLoader(SingletonPattern):
                     TTF_FORMAT
                 }",
             size=size
+            
         )
 
     @staticmethod
