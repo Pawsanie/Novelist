@@ -243,7 +243,7 @@ class FileLoader(SingletonPattern):
                 }.{
                     TTF_FORMAT
                 }",
-            
+
             size=size
 
         )
