@@ -39,18 +39,19 @@ class FileLander(SingletonPattern):
         """
         ini_output_internal(
 
-            path=f"{ROOT_PATH}"
-            f"{
+            path=f"{
+                ROOT_PATH
+            }{
                 join(
                     *(
                         INI_PATH_PART,
                         file_name
                     )
                 )
-            }"
-            f".{
+            }.{
                 INI_FORMAT
             }",
+
             data=data
 
         )
@@ -69,11 +70,11 @@ class FileLander(SingletonPattern):
         image_output(
 
             image_data=data,
-            path=f"{ROOT_PATH}"
-            f"{
+            path=f"{
+                ROOT_PATH
+            }{
                 join(*path)
-            }"
-            f".{
+            }.{
                 PNG_FORMAT
             }"
 
