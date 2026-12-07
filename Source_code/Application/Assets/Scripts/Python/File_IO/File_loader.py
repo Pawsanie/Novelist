@@ -134,6 +134,7 @@ class FileLoader(SingletonPattern):
                      Or path to file without root path as string.
         """
         return csv_load_internal(
+
             f"{ROOT_PATH}"
             f"{
                 self._convert_path(
@@ -145,6 +146,7 @@ class FileLoader(SingletonPattern):
             }.{
                 CSV_FORMAT
             }"
+
         )
 
     def image_load(
@@ -159,6 +161,7 @@ class FileLoader(SingletonPattern):
                      Or path to file without root path as string.
         """
         return load_texture(
+
             path=f"{
                     ROOT_PATH
                 }{
@@ -181,6 +184,7 @@ class FileLoader(SingletonPattern):
             ][
                 "alpha_chanel"
             ]
+
         )
 
     def sound_load(
@@ -195,21 +199,23 @@ class FileLoader(SingletonPattern):
                      Or path to file without root path as string.
         """
         return load_sound(
-            path=f"{
-                    ROOT_PATH
-                }{
-                    self._convert_path(
-                        (
-                            "Sounds" if type(path) is not str 
-                            else "",
-                        )
-                        + path
+
+            f"{
+                ROOT_PATH
+            }{
+                self._convert_path(
+                    (
+                        "Sounds" if type(path) is not str 
+                        else "",
                     )
-                 }.{
-                    self.__sound_formats[
-                        asset_type
-                    ]
-                 }"
+                    + path
+                )
+             }.{
+                self.__sound_formats[
+                    asset_type
+                ]
+             }"
+
         )
 
     def font_load(
