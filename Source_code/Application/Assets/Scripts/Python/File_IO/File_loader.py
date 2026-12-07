@@ -179,6 +179,7 @@ class FileLoader(SingletonPattern):
                         'file_format'
                     ]
                  }",
+
             alpha_chanel=self.__image_formats[
                 asset_type
             ][
@@ -242,8 +243,9 @@ class FileLoader(SingletonPattern):
                 }.{
                     TTF_FORMAT
                 }",
-            size=size
             
+            size=size
+
         )
 
     @staticmethod
