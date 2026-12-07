@@ -39,6 +39,7 @@ class FileLander(SingletonPattern):
         """
         ini_output_internal(
 
+            data=data,
             path=f"{
                 ROOT_PATH
             }{
@@ -50,9 +51,7 @@ class FileLander(SingletonPattern):
                 )
             }.{
                 INI_FORMAT
-            }",
-
-            data=data
+            }"
 
         )
 
