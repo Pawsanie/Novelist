@@ -104,6 +104,7 @@ class FileLoader(SingletonPattern):
         return json_load_internal(
 
             f"{
+            
                 join(
                     *(
                         ROOT_PATH, 
@@ -111,14 +112,10 @@ class FileLoader(SingletonPattern):
                         *path_list
                     )
                 )
-            }.{
-                JSON_FORMAT
-            }"
-            if type(absolute_path) is not str
+                if type(absolute_path) is not str
 
-            else
-            f"{
-                absolute_path
+                else absolute_path
+            
             }.{
                 JSON_FORMAT
             }"
