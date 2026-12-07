@@ -15,14 +15,14 @@ ROOT_PATH: str = abspath(__file__) \
     )
 INI_PATH_PART: str = join(
     *(
-            "Scripts", "INI"
+        "Scripts", "INI"
     )
 )
 Localisation_PATH_PART: str = "Localisation"
 FONT_PATH_PART: str = "Fonts"
 JSON_PATH_PART: str = join(
     *(
-            "Scripts", "Json"
+        "Scripts", "Json"
     )
 )
 
@@ -32,7 +32,7 @@ __all__: tuple[str] = (
 )
 
 
-def __getattr__(name: str):
+def __getattr__(name: str) -> str:
     """
     :param name: The Constant`s name.
     """

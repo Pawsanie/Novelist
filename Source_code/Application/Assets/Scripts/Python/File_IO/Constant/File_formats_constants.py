@@ -25,7 +25,7 @@ __all__: tuple[str] = (
 )
 
 
-def __getattr__(name: str):
+def __getattr__(name: str) -> str:
     """
     :param name: The Constant`s name.
     """
