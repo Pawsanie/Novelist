@@ -172,13 +172,13 @@ class FileLoader(SingletonPattern):
                         )
                         + path
                     )
-                 }.{
+                }.{
                     self.__image_formats[
                         asset_type
                     ][
                         'file_format'
                     ]
-                 }",
+                }",
 
             alpha_chanel=self.__image_formats[
                 asset_type
@@ -211,11 +211,11 @@ class FileLoader(SingletonPattern):
                     )
                     + path
                 )
-             }.{
+            }.{
                 self.__sound_formats[
                     asset_type
                 ]
-             }"
+            }"
 
         )
 
