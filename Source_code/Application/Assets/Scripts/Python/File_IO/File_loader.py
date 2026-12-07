@@ -76,13 +76,10 @@ class FileLoader(SingletonPattern):
         return ini_load_internal(
 
             f"{
-                ROOT_PATH
-            }{
                 join(
-                    *(
-                        INI_PATH_PART,
-                        file_name
-                    )
+                    ROOT_PATH,
+                    INI_PATH_PART,
+                    file_name
                 )
             }.{
                 INI_FORMAT
@@ -106,11 +103,9 @@ class FileLoader(SingletonPattern):
             f"{
             
                 join(
-                    *(
-                        ROOT_PATH, 
-                        JSON_PATH_PART,
-                        *path_list
-                    )
+                    ROOT_PATH, 
+                    JSON_PATH_PART,
+                    *path_list
                 )
                 if type(absolute_path) is not str
 
@@ -122,12 +117,12 @@ class FileLoader(SingletonPattern):
 
         )
 
-    def csv_load(
-            self,
-            path: list[str] | tuple[str]
-    ) -> tuple[
+    @staticmethod
+    def csv_load(path: list[str] | tuple[str]) -> tuple[
         list[str],
-        list[list[str]]
+        list[
+            list[str]
+        ]
     ]:
         """
         Load csv table file from file system.
@@ -137,13 +132,10 @@ class FileLoader(SingletonPattern):
         return csv_load_internal(
 
             f"{
-                ROOT_PATH
-            }{
-                self._convert_path(
-                    (
-                        Localisation_PATH_PART,
-                    )
-                    + path
+                join(
+                    ROOT_PATH,
+                    Localisation_PATH_PART,
+                    *path
                 )
             }.{
                 CSV_FORMAT
@@ -165,14 +157,12 @@ class FileLoader(SingletonPattern):
         return load_texture(
 
             path=f"{
-                    ROOT_PATH
-                }{
-                    self._convert_path(
-                        (
-                            "Images" if type(path) is not str 
-                            else "",
-                        )
-                        + path
+                    join(
+                        ROOT_PATH,
+                        "Images"
+                        if type(path) is not str 
+                        else "",
+                        self._convert_path(path)
                     )
                 }.{
                     self.__image_formats[
@@ -204,14 +194,12 @@ class FileLoader(SingletonPattern):
         return load_sound(
 
             f"{
-                ROOT_PATH
-            }{
-                self._convert_path(
-                    (
-                        "Sounds" if type(path) is not str 
-                        else "",
-                    )
-                    + path
+                join(
+                    ROOT_PATH,
+                    "Sounds" 
+                    if type(path) is not str 
+                    else "",
+                    self._convert_path(path)
                 )
             }.{
                 self.__sound_formats[
@@ -234,13 +222,10 @@ class FileLoader(SingletonPattern):
         return load_font(
 
             path=f"{
-                    ROOT_PATH
-                }{
-                    self._convert_path(
-                        (
-                            FONT_PATH_PART,
-                        )
-                        + path
+                    join(
+                        ROOT_PATH,
+                        FONT_PATH_PART,
+                        self._convert_path(path)
                     )
                 }.{
                     TTF_FORMAT

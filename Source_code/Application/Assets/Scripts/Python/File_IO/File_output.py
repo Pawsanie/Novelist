@@ -41,13 +41,10 @@ class FileLander(SingletonPattern):
 
             data=data,
             path=f"{
-                ROOT_PATH
-            }{
                 join(
-                    *(
-                        INI_PATH_PART,
-                        file_name
-                    )
+                    ROOT_PATH,
+                    INI_PATH_PART,
+                    file_name
                 )
             }.{
                 INI_FORMAT
@@ -70,9 +67,10 @@ class FileLander(SingletonPattern):
 
             image_data=data,
             path=f"{
-                ROOT_PATH
-            }{
-                join(*path)
+                join(
+                    ROOT_PATH,
+                    *path
+                )
             }.{
                 PNG_FORMAT
             }"
