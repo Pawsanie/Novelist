@@ -5,7 +5,8 @@ from .Protocol import (
 from .Wrapper import (
     load_font,
     load_sound,
-    load_texture
+    load_texture,
+    image_output
 )
 """
 Public API for assets File I/O backend code.

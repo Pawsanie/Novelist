@@ -14,11 +14,13 @@ from .Internal import (
     ini_load_internal
 )
 from .Constant import (
+
     ROOT_PATH,
     INI_PATH_PART,
     FONT_PATH_PART,
     Localisation_PATH_PART,
     JSON_PATH_PART,
+
     JSON_FORMAT,
     CSV_FORMAT,
     INI_FORMAT,
@@ -26,6 +28,7 @@ from .Constant import (
     PNG_FORMAT,
     JPG_FORMAT,
     TTF_FORMAT
+
 )
 """
 Contains code responsible for assets load.

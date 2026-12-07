@@ -2,7 +2,8 @@ from os.path import join
 
 from ..Fundamentals.Patterns import SingletonPattern
 from .Internal import ini_output_internal
-from .Constant import ROOT_PATH, INI_PATH_PART, INI_FORMAT, JPG_FORMAT
+from .Constant import ROOT_PATH, INI_PATH_PART, INI_FORMAT, PNG_FORMAT
+from .Backend import image_output
 """
 Contains code responsible for file output.
 """
@@ -41,15 +42,39 @@ class FileLander(SingletonPattern):
             path=f"{ROOT_PATH}"
             f"{
                 join(
-                    *[
+                    *(
                         INI_PATH_PART,
                         file_name
-                    ]
+                    )
                 )
             }"
             f".{
                 INI_FORMAT
             }",
             data=data
+
+        )
+
+    @staticmethod
+    def png_land(
+            *,
+            path: list[str] | tuple[str, ...],
+            data: dict
+    ):
+        """
+        Save image as png file.
+        :param path: Path to
+        :param data:
+        """
+        image_output(
+
+            image_data=data,
+            path=f"{ROOT_PATH}"
+            f"{
+                join(*path)
+            }"
+            f".{
+                PNG_FORMAT
+            }"
 
         )
