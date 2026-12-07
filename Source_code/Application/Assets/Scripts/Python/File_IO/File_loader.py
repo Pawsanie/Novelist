@@ -75,16 +75,16 @@ class FileLoader(SingletonPattern):
         """
         return ini_load_internal(
 
-            f"{ROOT_PATH}"
             f"{
+                ROOT_PATH
+            }{
                 join(
                     *(
                         INI_PATH_PART,
                         file_name
                     )
                 )
-            }"
-            f".{
+            }.{
                 INI_FORMAT
             }"
 
@@ -107,17 +107,21 @@ class FileLoader(SingletonPattern):
                 join(
                     *(
                         ROOT_PATH, 
-                        JSON_PATH_PART
+                        JSON_PATH_PART,
+                        *path_list
                     )
                 )
+            }.{
+                JSON_FORMAT
             }"
-            f"{join(*path_list)}"
-            f".{JSON_FORMAT}"
             if type(absolute_path) is not str
 
             else
-            f"{absolute_path}"
-            f".{JSON_FORMAT}"
+            f"{
+                absolute_path
+            }.{
+                JSON_FORMAT
+            }"
 
         )
 
@@ -135,8 +139,9 @@ class FileLoader(SingletonPattern):
         """
         return csv_load_internal(
 
-            f"{ROOT_PATH}"
             f"{
+                ROOT_PATH
+            }{
                 self._convert_path(
                     (
                         Localisation_PATH_PART,
