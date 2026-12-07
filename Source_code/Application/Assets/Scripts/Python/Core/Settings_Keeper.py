@@ -1,8 +1,7 @@
-from os.path import abspath, join, sep
 from sys import platform
 
-from ..Fundamentals.Patterns.Pattern_Singleton import SingletonPattern
-from ..File_IO import FileLoader
+from ..Fundamentals.Patterns import SingletonPattern
+from ..File_IO import FileLoader, FileLander
 """
 Contains the code responsible for the game settings.
 """
@@ -13,93 +12,46 @@ class SettingsKeeper(SingletonPattern):
     Reading settings from "settings" file and keep it.
     """
     def __init__(self):
-        # Path settings:
-        script_root_path: str = abspath(__file__).replace(
-            join(
-                *[
-                    'Scripts', 'Python', 'Core', 'Settings_Keeper.py'
-                ]
-            ),
-            ''
-        )
-        self._user_settings_path: str = f"{script_root_path}{sep}INI{sep}user_settings.ini"
+        # File I/O settings:
+        self._file_loader: FileLoader = FileLoader()
+        self._file_output: FileLander = FileLander()
 
-        # Default settings:
+        # Default game settings:
         self._game_settings: dict = {
             "system_type": self._system_type(),
-            "screen_size": (1280, 720),
+
+            "screen_width": 1280,
+            "screen_height": 720,
             "screen_type": "windowed",
+
             "general_volume": 100,
             "music_volume": 100,
             "sound_volume": 100,
+
             "text_language": "eng",
             "voice_acting_language": "eng",
+
             "frames_per_second": 60
         }
 
         # Read settings configuration file:
-        resave: bool = False
-        current_landed_file_game_settings: dict = {}
+        rewrite: bool = False
 
         try:
-            with open(
-                    file=self._user_settings_path,
-                    mode='r',
-                    encoding='utf-8'
-            ) as game_settings:
+            if (
+                    current_landed_file_game_settings := self._file_loader.ini_load(
+                        "user_settings"
+                    )
+            ) is None:
+                rewrite: bool = True
 
-                if game_settings.read().strip() == '':
-                    resave: bool = True
-
-                for row in game_settings:
-                    try:
-
-                        if "game_settings" in row:
-                            continue
-                        setting_type_name, setting_value = row.replace(
-                            '\n', ''
-                        ).split('=')
-
-                        # Windows settings:
-                        if setting_type_name == 'screen_size':
-                            screen_size_settings: list[str] = setting_value.split('x')
-                            current_landed_file_game_settings["screen_size"]: tuple[int, int] = (
-                                int(screen_size_settings[0]),
-                                int(screen_size_settings[1])
-                            )
-
-                        # Sound settings:
-                        elif setting_type_name in (
-                                "general_volume",
-                                "music_volume",
-                                "sound_volume"
-                        ):
-                            current_landed_file_game_settings[setting_type_name]: int = int(setting_value)
-
-                        # Other settings:
-                        else:
-                            current_landed_file_game_settings[setting_type_name]: str = setting_value
-
-                    except ValueError:
-                        resave: bool = True
-                        continue
-
-            for setting_type_name in self._game_settings:
-                if setting_type_name in (
-                        "system_type",
-                        "frames_per_second"
-                ):
-                    continue
-                if setting_type_name not in current_landed_file_game_settings:
-                    resave: bool = True
-                else:
-                    self._game_settings[setting_type_name]: str | int | tuple = \
-                        current_landed_file_game_settings[setting_type_name]
+            for segment_name, segment_data in current_landed_file_game_settings.items():
+                ...
 
         except FileExistsError:
-            resave: bool = True
+            rewrite: bool = True
 
-        if resave is True:
+        if rewrite is True:
             self._save_settings()
 
     def get_voice_acting_language(self):

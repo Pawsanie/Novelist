@@ -68,7 +68,7 @@ class FileLoader(SingletonPattern):
     @staticmethod
     def ini_load(
             file_name: str
-    ) -> dict:
+    ) -> dict | None:
         """
         Load INI config file.
         :param file_name: File name without file format.
