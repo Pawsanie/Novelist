@@ -45,6 +45,7 @@ class SettingsKeeper(SingletonPattern):
         # File I/O settings:
         self._file_loader: FileLoader = FileLoader()
         self._file_output: FileLander = FileLander()
+        self._settings_file_name: str = "user_settings"
 
         # Default game settings:
         self._game_settings: dict = {
@@ -73,13 +74,18 @@ class SettingsKeeper(SingletonPattern):
         try:
             if (
                     current_landed_file_game_settings := self._file_loader.ini_load(
-                        "user_settings"
+                        self._settings_file_name
                     )
             ) is None:
                 rewrite: bool = True
 
-            for segment_name, segment_data in current_landed_file_game_settings.items():
-                ...
+            else:
+                for segment_name, segment_data \
+                        in current_landed_file_game_settings.items():
+                    if segment_name in self._game_settings.keys():
+                        self._game_settings[
+                            segment_name
+                        ]: str | int = segment_data
 
         except FileExistsError:
             rewrite: bool = True
@@ -91,43 +97,57 @@ class SettingsKeeper(SingletonPattern):
         """
         Used in SoundDirector.
         """
-        return self._game_settings["voice_acting_language"]
+        return self._game_settings[
+            VOICE_ACTING_LANGUAGE
+        ]
 
     def get_text_language(self) -> str:
         """
         Used in StageDirector, ButtonFactory, MenuText, BaseButton
         """
-        return self._game_settings["text_language"]
+        return self._game_settings[
+            TEXT_LANGUAGE
+        ]
 
     def get_general_volume(self) -> int:
         """
         Used in SoundDirector.
         """
-        return self._game_settings["general_volume"]
+        return self._game_settings[
+            GENERAL_VOLUME
+        ]
 
     def get_music_volume(self) -> int:
         """
         Used in SoundDirector.
         """
-        return self._game_settings["music_volume"]
+        return self._game_settings[
+            MUSIC_VOLUME
+        ]
 
     def get_sound_volume(self) -> int:
         """
         Used in SoundDirector.
         """
-        return self._game_settings["sound_volume"]
+        return self._game_settings[
+            SOUND_VOLUME
+        ]
 
     def get_frames_per_second(self) -> int:
         """
         Used in GameMaster.
         """
-        return self._game_settings["frames_per_second"]
+        return self._game_settings[
+            FRAMES_PER_SECOND
+        ]
 
     def get_system_type(self) -> str:
         """
         Used in program entry point.
         """
-        return self._game_settings["system_type"]
+        return self._game_settings[
+            SYSTEM_TYPE
+        ]
 
     def update_settings(self):
         """
@@ -139,32 +159,61 @@ class SettingsKeeper(SingletonPattern):
         """
         Save new settings to "user_settings" file.
         """
-        with open(
-                file=self._user_settings_path,
-                mode='w',
-                encoding='utf-8'
-        ) as settings_file:
+        comment_key: str = "comment"
+        fields_key: str = "fields"
+        value_key: str = "value"
 
-            settings_file.write(
-                "# game_settings:"
-            )
+        self._file_output.ini_land(
 
-            for setting_name, setting_value in self._game_settings.items():
+            file_name=self._settings_file_name,
+            data={
 
-                if setting_name not in (
-                        "screen_size",
-                        "system_type",
-                        "frames_per_second"
-                ):
+                RENDER_SEGMENT_NAME: {
+                    comment_key: HEADER,
+                    fields_key: {
+                        SCREEN_WIDTH: {
+                            value_key: self._game_settings[SCREEN_WIDTH]
+                        },
+                        SCREEN_HEIGHT: {
+                            value_key: self._game_settings[SCREEN_HEIGHT]
+                        },
+                        SCREEN_TYPE: {
+                            comment_key: SCREEN_TYPE_COMMENT,
+                            value_key: self._game_settings[SCREEN_TYPE]
+                        }
+                    }
+                },
 
-                    settings_file.write(
-                        f"\n{setting_name}={str(setting_value)}"
-                    )
+                SOUND_SEGMENT_NAME: {
+                    comment_key: SOUND_SEGMENT_COMMENT,
+                    fields_key: {
+                        GENERAL_VOLUME: {
+                            value_key: self._game_settings[GENERAL_VOLUME]
+                        },
+                        SOUND_VOLUME: {
+                            value_key: self._game_settings[SOUND_VOLUME]
+                        },
+                        MUSIC_VOLUME: {
+                            value_key: self._game_settings[MUSIC_VOLUME]
+                        }
+                    }
+                },
 
-                elif setting_name == "screen_size":
-                    settings_file.write(
-                        f"\n{setting_name}={str(setting_value[0])}x{str(setting_value[1])}"
-                    )
+                LOCALISATION_SEGMENT_NAME: {
+                    comment_key: LOCALISATION_SEGMENT_COMMENT,
+                    fields_key: {
+                        TEXT_LANGUAGE: {
+                            value_key: self._game_settings[TEXT_LANGUAGE]
+                        },
+                        VOICE_ACTING_LANGUAGE: {
+                            value_key: self._game_settings[VOICE_ACTING_LANGUAGE]
+                        }
+                    }
+                }
+
+            }
+
+        )
 
     @staticmethod
     def _system_type() -> str:
