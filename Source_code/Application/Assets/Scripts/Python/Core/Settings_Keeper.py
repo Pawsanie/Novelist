@@ -8,6 +8,7 @@ from .Constant import (
     DEFAULT_SCREEN_WIDTH,
     DEFAULT_SCREEN_HEIGHT,
     DEFAULT_SCREEN_TYPE,
+    DEFAULT_FRAMES_PER_SECOND,
 
     HEADER,
 
@@ -16,6 +17,7 @@ from .Constant import (
     SCREEN_HEIGHT,
     SCREEN_TYPE,
     SCREEN_TYPE_COMMENT,
+    FRAMES_PER_SECOND,
 
     SOUND_SEGMENT_COMMENT,
     SOUND_SEGMENT_NAME,
@@ -26,7 +28,9 @@ from .Constant import (
     LOCALISATION_SEGMENT_COMMENT,
     LOCALISATION_SEGMENT_NAME,
     TEXT_LANGUAGE,
-    VOICE_ACTING_LANGUAGE
+    VOICE_ACTING_LANGUAGE,
+
+    SYSTEM_TYPE
 )
 """
 Contains the code responsible for the game settings.
@@ -44,20 +48,23 @@ class SettingsKeeper(SingletonPattern):
 
         # Default game settings:
         self._game_settings: dict = {
-            "system_type": self._system_type(),
+            # System settings:
+            SYSTEM_TYPE: self._system_type(),
 
-            "screen_width": 1280,
-            "screen_height": 720,
-            "screen_type": "windowed",
+            # Render settings:
+            SCREEN_WIDTH: DEFAULT_SCREEN_WIDTH,
+            SCREEN_HEIGHT: DEFAULT_SCREEN_HEIGHT,
+            SCREEN_TYPE: DEFAULT_SCREEN_TYPE,
+            FRAMES_PER_SECOND: DEFAULT_FRAMES_PER_SECOND,
 
-            "general_volume": 100,
-            "music_volume": 100,
-            "sound_volume": 100,
+            # Sounds settings:
+            GENERAL_VOLUME: DEFAULT_VOLUME,
+            MUSIC_VOLUME: DEFAULT_VOLUME,
+            SOUND_VOLUME: DEFAULT_VOLUME,
 
-            "text_language": "eng",
-            "voice_acting_language": "eng",
-
-            "frames_per_second": 60
+            # Localisation settings:
+            TEXT_LANGUAGE: DEFAULT_LOCALISATION_LANGUAGE,
+            VOICE_ACTING_LANGUAGE: DEFAULT_LOCALISATION_LANGUAGE
         }
 
         # Read settings configuration file:

@@ -9,6 +9,7 @@ DEFAULT_VOLUME: int = 100
 DEFAULT_SCREEN_WIDTH: int = 1280
 DEFAULT_SCREEN_HEIGHT: int = 720
 DEFAULT_SCREEN_TYPE: str = "windowed"
+DEFAULT_FRAMES_PER_SECOND: int = 60
 
 # Config file settings:
 HEADER: str = "Game Settings:"
@@ -19,6 +20,7 @@ SCREEN_WIDTH: str = "screen_width"
 SCREEN_HEIGHT: str = "screen_height"
 SCREEN_TYPE: str = "screen_type"
 SCREEN_TYPE_COMMENT: str = "windowed|full_screen|windowed_full_screen"
+FRAMES_PER_SECOND: str = "frames_per_second"
 
 # Sound segment:
 SOUND_SEGMENT_COMMENT: str = "From 0 to 100:"
@@ -32,6 +34,9 @@ LOCALISATION_SEGMENT_COMMENT: str = "Languages keys from localisation csv tables
 LOCALISATION_SEGMENT_NAME: str = "Localisation"
 TEXT_LANGUAGE: str = "text_language"
 VOICE_ACTING_LANGUAGE: str = "voice_acting_language"
+
+# Other:
+SYSTEM_TYPE: str = "system_type"
 
 # Protecting constants from being overwritten at runtime:
 __all__: tuple[str] = (

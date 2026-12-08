@@ -4,6 +4,7 @@ from .Settings_constants import (
     DEFAULT_SCREEN_WIDTH,
     DEFAULT_SCREEN_HEIGHT,
     DEFAULT_SCREEN_TYPE,
+    DEFAULT_FRAMES_PER_SECOND,
 
     HEADER,
 
@@ -12,6 +13,7 @@ from .Settings_constants import (
     SCREEN_HEIGHT,
     SCREEN_TYPE,
     SCREEN_TYPE_COMMENT,
+    FRAMES_PER_SECOND,
 
     SOUND_SEGMENT_COMMENT,
     SOUND_SEGMENT_NAME,
@@ -22,7 +24,9 @@ from .Settings_constants import (
     LOCALISATION_SEGMENT_COMMENT,
     LOCALISATION_SEGMENT_NAME,
     TEXT_LANGUAGE,
-    VOICE_ACTING_LANGUAGE
+    VOICE_ACTING_LANGUAGE,
+
+    SYSTEM_TYPE
 )
 """
 Public API for Core constants code.
