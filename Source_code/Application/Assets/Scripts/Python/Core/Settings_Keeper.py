@@ -2,6 +2,32 @@ from sys import platform
 
 from ..Fundamentals.Patterns import SingletonPattern
 from ..File_IO import FileLoader, FileLander
+from .Constant import (
+    DEFAULT_LOCALISATION_LANGUAGE,
+    DEFAULT_VOLUME,
+    DEFAULT_SCREEN_WIDTH,
+    DEFAULT_SCREEN_HEIGHT,
+    DEFAULT_SCREEN_TYPE,
+
+    HEADER,
+
+    RENDER_SEGMENT_NAME,
+    SCREEN_WIDTH,
+    SCREEN_HEIGHT,
+    SCREEN_TYPE,
+    SCREEN_TYPE_COMMENT,
+
+    SOUND_SEGMENT_COMMENT,
+    SOUND_SEGMENT_NAME,
+    GENERAL_VOLUME,
+    MUSIC_VOLUME,
+    SOUND_VOLUME,
+
+    LOCALISATION_SEGMENT_COMMENT,
+    LOCALISATION_SEGMENT_NAME,
+    TEXT_LANGUAGE,
+    VOICE_ACTING_LANGUAGE
+)
 """
 Contains the code responsible for the game settings.
 """
