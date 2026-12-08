@@ -15,5 +15,5 @@ from .File_formats_constants import (
     TTF_FORMAT
 )
 """
-Public API for constants code.
+Public API for File I/O constants code.
 """
