@@ -1,7 +1,7 @@
 from copy import deepcopy
 from os.path import join, abspath
 """
-Contains code responsible for file path constants code.
+Contains code responsible for file path constants.
 """
 
 ROOT_PATH: str = abspath(__file__) \
@@ -26,6 +26,7 @@ JSON_PATH_PART: str = join(
     )
 )
 
+# Protecting constants from being overwritten at runtime:
 __all__: tuple[str] = (
     name
     for name in globals().copy().keys()

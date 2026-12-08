@@ -1,6 +1,6 @@
 from copy import deepcopy
 """
-Contains code responsible for file formats constants code.
+Contains code responsible for file formats constants.
 """
 
 
@@ -19,6 +19,7 @@ JPG_FORMAT: str = "jpg"
 # Fonts formats:
 TTF_FORMAT: str = "TTF"
 
+# Protecting constants from being overwritten at runtime:
 __all__: tuple[str] = (
     name
     for name in globals().copy().keys()
