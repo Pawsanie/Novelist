@@ -172,14 +172,20 @@ class SettingsKeeper(SingletonPattern):
                     comment_key: HEADER,
                     fields_key: {
                         SCREEN_WIDTH: {
-                            value_key: self._game_settings[SCREEN_WIDTH]
+                            value_key: self._game_settings[
+                                SCREEN_WIDTH
+                            ]
                         },
                         SCREEN_HEIGHT: {
-                            value_key: self._game_settings[SCREEN_HEIGHT]
+                            value_key: self._game_settings[
+                                SCREEN_HEIGHT
+                            ]
                         },
                         SCREEN_TYPE: {
                             comment_key: SCREEN_TYPE_COMMENT,
-                            value_key: self._game_settings[SCREEN_TYPE]
+                            value_key: self._game_settings[
+                                SCREEN_TYPE
+                            ]
                         }
                     }
                 },
@@ -188,13 +194,19 @@ class SettingsKeeper(SingletonPattern):
                     comment_key: SOUND_SEGMENT_COMMENT,
                     fields_key: {
                         GENERAL_VOLUME: {
-                            value_key: self._game_settings[GENERAL_VOLUME]
+                            value_key: self._game_settings[
+                                GENERAL_VOLUME
+                            ]
                         },
                         SOUND_VOLUME: {
-                            value_key: self._game_settings[SOUND_VOLUME]
+                            value_key: self._game_settings[
+                                SOUND_VOLUME
+                            ]
                         },
                         MUSIC_VOLUME: {
-                            value_key: self._game_settings[MUSIC_VOLUME]
+                            value_key: self._game_settings[
+                                MUSIC_VOLUME
+                            ]
                         }
                     }
                 },
@@ -203,10 +215,14 @@ class SettingsKeeper(SingletonPattern):
                     comment_key: LOCALISATION_SEGMENT_COMMENT,
                     fields_key: {
                         TEXT_LANGUAGE: {
-                            value_key: self._game_settings[TEXT_LANGUAGE]
+                            value_key: self._game_settings[
+                                TEXT_LANGUAGE
+                            ]
                         },
                         VOICE_ACTING_LANGUAGE: {
-                            value_key: self._game_settings[VOICE_ACTING_LANGUAGE]
+                            value_key: self._game_settings[
+                                VOICE_ACTING_LANGUAGE
+                            ]
                         }
                     }
                 }
