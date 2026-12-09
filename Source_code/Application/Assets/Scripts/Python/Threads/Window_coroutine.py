@@ -1,4 +1,5 @@
 from asyncio import sleep
+from os.path import join
 
 from ..Fundamentals.Patterns import SingletonPattern
 from ..Render import Render
@@ -17,15 +18,30 @@ class WindowThread(SingletonPattern):
     def __init__(self):
         self._settings_keeper: SettingsKeeper = SettingsKeeper()
         width, height = self._settings_keeper.get_window_size()
+        user_interface_flag: str = "User_Interface"
+
+        app_name: str = "Visual Novel"
+
+        icon_set: dict[str, str] = {
+            "Windows": "win_icon",
+            "Mac_OS": "mac_icon",
+            "linux": "nix_icon"
+        }
 
         self._window: Window = Window(
             width=width,
             height=height,
             full_screen_status=self._settings_keeper.get_full_screen_status(),
-            window_name=...,
+            window_name=app_name,
             window_icon=FileLoader().image_load(
-                asset_type=...,
-                path=...
+                asset_type=user_interface_flag,
+                path=join(
+                    user_interface_flag,
+                    "Icons",
+                    icon_set[
+                        self._settings_keeper.get_system_type()
+                    ]
+                )
             )
         )
         self._render: Render = Render()
