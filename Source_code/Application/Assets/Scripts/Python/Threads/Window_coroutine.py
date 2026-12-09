@@ -1,14 +1,10 @@
 from asyncio import sleep
 
 from ..Fundamentals.Patterns import SingletonPattern
-from ..Stage_Director.Stage_Director import StageDirector
 from ..Render import Render
-from ..User_Interface.Interface_Controller import InterfaceController
-from ..Stage_Director.State_Machine import StateMachine
-from ..GamePlay.GamePlay_Administrator import GamePlayAdministrator
-from ..Audio_system.Sound_Director import SoundDirector
 from ..Core import SettingsKeeper
-from ..Render.Backend import Clock
+from ..Render.Backend import Clock, Window
+from ..File_IO import FileLoader
 """
 Contain game window thread code.
 """
@@ -19,21 +15,27 @@ class WindowThread(SingletonPattern):
     Object responsible for window loop and image render.
     """
     def __init__(self):
-        self._stage_director: StageDirector = StageDirector()
-        self._sound_director: SoundDirector = SoundDirector()
+        self._settings_keeper: SettingsKeeper = SettingsKeeper()
+        width, height = self._settings_keeper.get_window_size()
 
-        self._interface_controller: InterfaceController = InterfaceController()
+        self._window: Window = Window(
+            width=width,
+            height=height,
+            full_screen_status=self._settings_keeper.get_full_screen_status(),
+            window_name=...,
+            window_icon=FileLoader().image_load(
+                asset_type=...,
+                path=...
+            )
+        )
         self._render: Render = Render()
-
-        self._state_machine: StateMachine = StateMachine()
-        self._gameplay_administrator: GamePlayAdministrator = GamePlayAdministrator()
 
     async def coroutine(self):
         """
         MVC pattern Model and View parts.
         """
         main_cycle_fps_clock: Clock = Clock(
-            SettingsKeeper().get_frames_per_second()
+            self._settings_keeper.get_frames_per_second()
         )
 
         while True:

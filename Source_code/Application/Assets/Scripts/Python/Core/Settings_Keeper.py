@@ -46,6 +46,7 @@ class SettingsKeeper(SingletonPattern):
         self._file_loader: FileLoader = FileLoader()
         self._file_output: FileLander = FileLander()
         self._settings_file_name: str = "user_settings"
+        self._full_screen_flag: str = "full_screen"
 
         # Default game settings:
         self._game_settings: dict = {
@@ -148,6 +149,31 @@ class SettingsKeeper(SingletonPattern):
         return self._game_settings[
             SYSTEM_TYPE
         ]
+
+    def get_window_size(self) -> tuple[int, int]:
+        """
+        Used in Window facade.
+        """
+        return (
+            self._game_settings[
+                SCREEN_WIDTH
+            ],
+            self._game_settings[
+                SCREEN_HEIGHT
+            ]
+        )
+
+    def get_full_screen_status(self) -> bool:
+        """
+        Used in Window facade.
+        """
+        return (
+            True
+            if self._full_screen_flag in self._game_settings[
+                SCREEN_TYPE
+            ]
+            else False
+        )
 
     def update_settings(self):
         """
