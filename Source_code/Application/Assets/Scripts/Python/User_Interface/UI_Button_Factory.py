@@ -1,5 +1,5 @@
-from Source_code.Application.Assets.Scripts.Python.Fundamentals.Patterns.Pattern_Singleton import SingletonPattern
-from ..Fundamentals.Assets_load import AssetLoader
+from ..Fundamentals.Patterns import SingletonPattern
+from ..File_IO import FileLoader
 from ..Core.Settings_Keeper import SettingsKeeper
 from .UI_Buttons.UI_Base_Button import BaseButton
 from .UI_Buttons.UI_Yes_No_Button import YesNoButton
@@ -112,7 +112,7 @@ def button_generator() -> dict[str, dict[str, BaseButton]]:
     language_flag: str = SettingsKeeper().get_text_language()
     result: dict = {}
     factory: ButtonFactory = ButtonFactory()
-    asset_loader: AssetLoader = AssetLoader()
+    asset_loader: FileLoader = FileLoader()
 
     # Buttons data:
     ui_buttons_files: tuple[str] = tuple(
@@ -123,8 +123,10 @@ def button_generator() -> dict[str, dict[str, BaseButton]]:
         )
     )
     # localizations data:
-    localizations_data: tuple[dict] = asset_loader.csv_load(
-            file_name='button_menu_localization'
+    localizations_data: tuple = asset_loader.csv_load(
+            path=(
+                'Localisation', 'button_menu_localization'
+            )
         )
     localizations: tuple = tuple(
             flag

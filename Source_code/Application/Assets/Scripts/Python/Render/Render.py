@@ -1,9 +1,5 @@
-from pygame import display, Surface
-
-from Source_code.Application.Assets.Scripts.Python.Fundamentals.Patterns.Pattern_Singleton import SingletonPattern
-from ..Core.Settings_Keeper import SettingsKeeper
-from Source_code.Application.Assets.Scripts.Python.Stage_Director.Stage_Director import StageDirector
-from ..User_Interface.Interface_Controller import InterfaceController
+from ..Fundamentals.Patterns import SingletonPattern
+from .Backend import GraphicsEngine
 from .Layer import Layer
 from .Sprite import Sprite
 # Lazy import:
@@ -18,27 +14,11 @@ class Render(SingletonPattern):
     Render image on display.
     """
     def __init__(self):
-        # Program layers settings:
-        self._settings_keeper: SettingsKeeper = SettingsKeeper()
-        self._stage_director: StageDirector = StageDirector()
-        self._interface_controller: InterfaceController = InterfaceController()
-
-        # Render settings:
-        self._screen: Surface = self._settings_keeper.get_window()
         self.layers_collection: dict = {}
         self.batch_collection: list = []
         self.sprite_collection: list = []
 
         self.reset: bool = True
-        self.save_screen: Surface = self._settings_keeper.get_window()
-
-    def _screen_clear(self):
-        """
-        Clear scene before scene render.
-        """
-        self._screen.fill(
-            (0, 0, 0)
-        )
 
     def _render_devnull(self):
         """

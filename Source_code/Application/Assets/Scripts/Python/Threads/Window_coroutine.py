@@ -16,10 +16,12 @@ class WindowThread(SingletonPattern):
     Object responsible for window loop and image render.
     """
     def __init__(self):
+        # Thread settings:
         self._settings_keeper: SettingsKeeper = SettingsKeeper()
         width, height = self._settings_keeper.get_window_size()
         user_interface_flag: str = "User_Interface"
 
+        # Window settings:
         app_name: str = "Visual Novel"
 
         icon_set: dict[str, str] = {
@@ -28,22 +30,28 @@ class WindowThread(SingletonPattern):
             "linux": "nix_icon"
         }
 
+        # Render settings:
         self._window: Window = Window(
             width=width,
             height=height,
             full_screen_status=self._settings_keeper.get_full_screen_status(),
             window_name=app_name,
             window_icon=FileLoader().image_load(
+
                 asset_type=user_interface_flag,
                 path=join(
+
                     user_interface_flag,
                     "Icons",
                     icon_set[
                         self._settings_keeper.get_system_type()
                     ]
+
                 )
+
             )
         )
+
         self._render: Render = Render()
 
     async def coroutine(self):
@@ -56,15 +64,15 @@ class WindowThread(SingletonPattern):
 
         while True:
             # Build scene:
-            self._state_machine()
-            self._stage_director.scale()
-
-            # Sound control:
-            self._sound_director.play()
-
-            # Build interface:
-            self._gameplay_administrator.set_gameplay_type()
-            self._interface_controller.scale()
+            # self._state_machine()
+            # self._stage_director.scale()
+            #
+            # # Sound control:
+            # self._sound_director.play()
+            #
+            # # Build interface:
+            # self._gameplay_administrator.set_gameplay_type()
+            # self._interface_controller.scale()
 
             # Image render:
             self._render.image_render()

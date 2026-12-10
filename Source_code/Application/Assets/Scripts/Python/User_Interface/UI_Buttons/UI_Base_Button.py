@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 from pygame import Surface, mouse, font, MOUSEBUTTONUP, draw, Rect, transform
 from pygame.event import Event
 
-from ...Fundamentals.Assets_load import AssetLoader
+from ...File_IO import FileLoader
 from ...Game_objects.Background import Background
 from ...Core.Settings_Keeper import SettingsKeeper
 from ...Render.Sprite import Sprite
@@ -58,7 +58,7 @@ class BaseButton(ABC):
                               None by default.
         """
         # Program layers settings:
-        self._assets_loader: AssetLoader = AssetLoader()
+        self._assets_loader: FileLoader = FileLoader()
         self._settings_keeper: SettingsKeeper = SettingsKeeper()
 
         # Game scene objects settings:
@@ -249,8 +249,8 @@ class BaseButton(ABC):
         """
         Calculate button middle points coordinates.
         """
-        screen_x: int = self._settings_keeper.get_window().get_width()
-        screen_y: int = self._settings_keeper.get_window().get_height()
+        screen_x: int = self._settings_keeper.get_width()
+        screen_y: int = self._settings_keeper.get_height()
 
         button_middle_x: int = screen_x // 2
         button_middle_y: int = screen_y // 2

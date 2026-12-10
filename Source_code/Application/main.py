@@ -6,43 +6,13 @@ from Assets.Scripts.Python.Fundamentals.Logging import logging_config, text_for_
 Contains app shell code.
 """
 
-
-def run():
-    """
-    Initialization.
-    """
-    app_name: str = "Visual Novel"
-
-    icon_set: dict[str, str] = {
-        "Windows": "win_icon",
-        "Mac_OS": "mac_icon",
-        "linux": "nix_icon"
-    }
-
-    # Set game settings:
-    type_of_system: str = SettingsKeeper().get_system_type()
-    # Application name in window:
-    display.set_caption(app_name)
-    # Icon settings:
-    display.set_icon(
-        AssetLoader()
-        .image_load(
-            art_name=icon_set[type_of_system],
-            asset_type="User_Interface",
-            file_catalog='Icons'
-        )
-    )
-    # Start game:
-    GameMaster()()
-
-
 if __name__ == '__main__':
     logging_config(
         log_path="log_file.txt",
         log_level=30
     )
     try:
-        run()
+        GameMaster()()
     except Exception as error:
         critical(
             text_for_logging(
