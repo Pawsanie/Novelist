@@ -16,6 +16,10 @@ class FileRemover(SingletonPattern):
         for file in listdir(
                 real_path
         ):
+            if allowed_file_extensions is not None:
+                if file.split(".")[-1] not in allowed_file_extensions:
+                    continue
+
             try:
                 remove(
                     join(
