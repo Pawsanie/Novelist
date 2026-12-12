@@ -2,15 +2,26 @@ from os.path import join
 from os import remove, rmdir, listdir
 
 from ..Fundamentals.Patterns import SingletonPattern
+"""
+Contains code responsible for OS items delete.
+"""
 
 
 class FileRemover(SingletonPattern):
+    """
+    Responsible for OS items delete.
+    """
     @staticmethod
     def delete_directory(
             path: list[str] | tuple[str, ...] | str,
             *,
             allowed_file_extensions: list[str] | tuple[str, ...] | None = None
-    ) -> None | Exception:
+    ):
+        """
+        :param path: Path to directory as string or string collection
+        :param allowed_file_extensions: If not specified as a default,
+                                        it will be treated as a filter for permissible deletion.
+        """
         real_path: str = join(path)
 
         for file in listdir(
@@ -30,9 +41,6 @@ class FileRemover(SingletonPattern):
             except OSError:
                 continue
 
-        try:
-            rmdir(
-                real_path
-            )
-        except Exception as error:
-            return error
+        rmdir(
+            real_path
+        )
