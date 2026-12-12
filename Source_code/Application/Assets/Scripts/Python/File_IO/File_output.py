@@ -3,7 +3,7 @@ from os.path import join
 from ..Fundamentals.Patterns import SingletonPattern
 from .Internal import ini_output_internal
 from .Constant import ROOT_PATH, INI_PATH_PART, INI_FORMAT, PNG_FORMAT
-from .Backend import image_output
+from .Backend import image_output, TextureProtocol
 """
 Contains code responsible for file output.
 """
@@ -56,12 +56,12 @@ class FileLander(SingletonPattern):
     def png_land(
             *,
             path: list[str] | tuple[str, ...],
-            data: dict
+            data: TextureProtocol
     ):
         """
         Save image as png file.
-        :param path: Path to
-        :param data:
+        :param path: Path to save image.
+        :param data: Low-level image object.
         """
         image_output(
 
