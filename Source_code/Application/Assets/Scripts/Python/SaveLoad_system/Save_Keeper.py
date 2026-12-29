@@ -8,8 +8,6 @@ from logging import error
 from math import ceil
 from typing import Any
 
-from pygame import image, transform, Surface
-
 from ..Fundamentals.Patterns import SingletonPattern
 from ..Fundamentals.Alternative_deep_copy import deep_copy_alternative
 from ..User_Interface.Interface_Controller import InterfaceController
