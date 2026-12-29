@@ -25,9 +25,10 @@ def create_window(
         )
 
     return set_window_settings(
-        constant=\
-        FULLSCREEN if full_screen
-        else RESIZABLE
+        constant=(
+            FULLSCREEN if full_screen
+            else RESIZABLE
+        )
     )
 
 
