@@ -22,8 +22,6 @@ class WindowThread(SingletonPattern):
         user_interface_flag: str = "User_Interface"
 
         # Window settings:
-        app_name: str = "Visual Novel"
-
         icon_set: dict[str, str] = {
             "Windows": "win_icon",
             "Mac_OS": "mac_icon",
@@ -35,7 +33,7 @@ class WindowThread(SingletonPattern):
             width=width,
             height=height,
             full_screen_status=self._settings_keeper.get_full_screen_status(),
-            window_name=app_name,
+            window_name="Visual Novel",
             window_icon=FileLoader().image_load(
 
                 asset_type=user_interface_flag,

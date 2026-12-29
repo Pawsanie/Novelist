@@ -5,7 +5,7 @@ from pygame import mixer
 
 from ..Fundamentals.Patterns.Pattern_Singleton import SingletonPattern
 from ..Core.Settings_Keeper import SettingsKeeper
-from ..Loader import FileLoader
+from ..File_IO import FileLoader
 mixer.init()
 """
 Contains the code responsible for play sounds.
