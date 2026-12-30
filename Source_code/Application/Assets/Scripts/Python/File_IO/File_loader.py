@@ -29,7 +29,10 @@ from .Constant import (
     MPEG3_FORMAT,
     PNG_FORMAT,
     JPG_FORMAT,
-    TTF_FORMAT
+    TTF_FORMAT,
+
+    FILE_FORMAT,
+    ALPHA_CHANEL,
 
 )
 """
@@ -50,20 +53,20 @@ class FileLoader(SingletonPattern):
 
         self.__image_formats: dict[str, dict[str, str | bool]] = {
             "Characters": {
-                "file_format": PNG_FORMAT,
-                "alpha_chanel": True
+                FILE_FORMAT: PNG_FORMAT,
+                ALPHA_CHANEL: True
             },
             "User_Interface": {
-                "file_format": PNG_FORMAT,
-                "alpha_chanel": True
+                FILE_FORMAT: PNG_FORMAT,
+                ALPHA_CHANEL: True
             },
             "Backgrounds": {
-                "file_format": JPG_FORMAT,
-                "alpha_chanel": False
+                FILE_FORMAT: JPG_FORMAT,
+                ALPHA_CHANEL: False
             },
             "Saves": {
-                "file_format": PNG_FORMAT,
-                "alpha_chanel": False
+                FILE_FORMAT: PNG_FORMAT,
+                ALPHA_CHANEL: False
             }
         }
 
@@ -179,14 +182,14 @@ class FileLoader(SingletonPattern):
                     self.__image_formats[
                         asset_type
                     ][
-                        'file_format'
+                        FILE_FORMAT
                     ]
                 }",
 
             alpha_chanel=self.__image_formats[
                 asset_type
             ][
-                "alpha_chanel"
+                ALPHA_CHANEL
             ]
 
         )

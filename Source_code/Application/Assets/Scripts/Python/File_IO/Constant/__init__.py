@@ -14,6 +14,8 @@ from .File_formats_constants import (
     MPEG3_FORMAT,
     PNG_FORMAT,
     JPG_FORMAT,
+    FILE_FORMAT,
+    ALPHA_CHANEL,
     TTF_FORMAT
 )
 """

@@ -15,6 +15,8 @@ MPEG3_FORMAT: str = "mp3"
 # Image formats:
 PNG_FORMAT: str = "png"
 JPG_FORMAT: str = "jpg"
+FILE_FORMAT: str = "file_format"
+ALPHA_CHANEL: str = "alpha_chanel"
 
 # Fonts formats:
 TTF_FORMAT: str = "TTF"
