@@ -20,6 +20,8 @@ from .Constant import (
     FONT_PATH_PART,
     Localisation_PATH_PART,
     JSON_PATH_PART,
+    IMAGES_PATH_PART,
+    SOUNDS_PATH_PART,
 
     JSON_FORMAT,
     CSV_FORMAT,
@@ -87,15 +89,16 @@ class FileLoader(SingletonPattern):
 
         )
 
-    @staticmethod
     def json_load(
-            path_list: list[str] | tuple[str] | None = None,
+            self,
+            path: list[str] | tuple[str] | None = None,
             *,
             absolute_path: str | None = None
     ) -> dict:
         """
         Load json config file.
-        :param path_list: list with strings of folders names and file name without file format.
+        :param path: list with strings of folders names and file name without file format.
+                     0r path to file without root path as string.
         :param absolute_path: Absolute path to file as string without file format.
         """
         return json_load_internal(
@@ -105,7 +108,9 @@ class FileLoader(SingletonPattern):
                 join(
                     ROOT_PATH, 
                     JSON_PATH_PART,
-                    *path_list
+                    self._convert_path(
+                        path
+                    )
                 )
                 if type(absolute_path) is not str
 
@@ -117,8 +122,10 @@ class FileLoader(SingletonPattern):
 
         )
 
-    @staticmethod
-    def csv_load(path: list[str] | tuple[str]) -> tuple[
+    def csv_load(
+            self,
+            path: list[str] | tuple[str] | str
+    ) -> tuple[
         list[str],
         list[
             list[str]
@@ -161,10 +168,12 @@ class FileLoader(SingletonPattern):
             path=f"{
                     join(
                         ROOT_PATH,
-                        "Images"
+                        IMAGES_PATH_PART
                         if type(path) is not str 
                         else "",
-                        self._convert_path(path)
+                        self._convert_path(
+                            path
+                        )
                     )
                 }.{
                     self.__image_formats[
@@ -198,10 +207,12 @@ class FileLoader(SingletonPattern):
             f"{
                 join(
                     ROOT_PATH,
-                    "Sounds" 
+                    SOUNDS_PATH_PART
                     if type(path) is not str 
                     else "",
-                    self._convert_path(path)
+                    self._convert_path(
+                        path
+                    )
                 )
             }.{
                 self.__sound_formats[
@@ -227,7 +238,9 @@ class FileLoader(SingletonPattern):
                     join(
                         ROOT_PATH,
                         FONT_PATH_PART,
-                        self._convert_path(path)
+                        self._convert_path(
+                            path
+                        )
                     )
                 }.{
                     TTF_FORMAT

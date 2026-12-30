@@ -3,7 +3,9 @@ from .Path_constants import (
     INI_PATH_PART,
     Localisation_PATH_PART,
     FONT_PATH_PART,
-    JSON_PATH_PART
+    JSON_PATH_PART,
+    IMAGES_PATH_PART,
+    SOUNDS_PATH_PART,
 )
 from .File_formats_constants import (
     JSON_FORMAT,

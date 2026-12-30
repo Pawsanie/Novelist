@@ -20,6 +20,8 @@ INI_PATH_PART: str = join(
 )
 Localisation_PATH_PART: str = "Localisation"
 FONT_PATH_PART: str = "Fonts"
+IMAGES_PATH_PART: str = "Images"
+SOUNDS_PATH_PART: str = "Sounds"
 JSON_PATH_PART: str = join(
     *(
         "Scripts", "Json"
