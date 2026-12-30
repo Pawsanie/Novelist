@@ -1,9 +1,9 @@
 from pygame import Surface, font, SRCALPHA, transform
 
-from ..Fundamentals.Assets_load import AssetLoader
+from ..File_IO import FileLoader
 from ..Core.Settings_Keeper import SettingsKeeper
 from ..Game_objects.Background import Background
-from ..Render.Texture_Master import TexturesMaster
+from ..Assets_master.Backend.Facade.Texture_master_facade import TexturesMaster
 from ..Render.Sprite import Sprite
 """
 Contents code for menus text keeper.
@@ -52,7 +52,7 @@ class MenuText:
         :param menu_text_factor: Scale symbol factor. 1 as default.
         """
         # Program layers settings:
-        self._asset_loader: AssetLoader = AssetLoader()
+        self._asset_loader: FileLoader = FileLoader()
         self._background: Background = Background()
         self._settings_keeper: SettingsKeeper = SettingsKeeper()
         self._texture_master: TexturesMaster = TexturesMaster()
@@ -72,8 +72,8 @@ class MenuText:
         if menu_text_font is not None:
             self._font_name: str = menu_text_font
             self._set_text_font: font.Font = self._asset_loader.font_load(
-                font_name=self._font_name,
-                font_size=self._font_size
+                path=self._font_name,
+                size=self._font_size
             )
         else:
             self._font_name: None = None

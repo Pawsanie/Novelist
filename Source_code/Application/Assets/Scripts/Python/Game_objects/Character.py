@@ -1,7 +1,7 @@
-from ..Loader import FileLoader
+from ..File_IO import FileLoader
 from ..Render.Sprite import Sprite
 from .Background import Background
-from ..Render.Texture_Master import TexturesMaster
+from ..Assets_master.Backend.Facade.Texture_master_facade import TexturesMaster
 """
 Contains code responsible for rendering character.
 """

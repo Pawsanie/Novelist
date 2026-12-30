@@ -3,8 +3,8 @@ from pygame import Surface
 from ..Fundamentals.Patterns.Pattern_Singleton import SingletonPattern
 from ..Core.Settings_Keeper import SettingsKeeper
 from ..Render.Sprite import Sprite
-from ..Loader import FileLoader
-from ..Render.Texture_Master import TexturesMaster
+from ..File_IO import FileLoader
+from ..Assets_master.Backend.Facade.Texture_master_facade import TexturesMaster
 """
 Contains code responsible for rendering scenes.
 """

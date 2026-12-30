@@ -1,9 +1,7 @@
 from typing import Callable
 
-from pygame import Surface, SRCALPHA, transform
-
-from Source_code.Application.Assets.Scripts.Python.Fundamentals.Patterns.Pattern_Singleton import SingletonPattern
-from ..Fundamentals.Assets_load import AssetLoader
+from ....Fundamentals.Patterns import SingletonPattern
+from ....File_IO import FileLoader
 """
 Contains code responsible for collecting and storing textures.
 """
@@ -15,7 +13,7 @@ class TexturesMaster(SingletonPattern):
     """
     def __init__(self):
         # Program layers settings:
-        self._asset_loader: AssetLoader = AssetLoader()
+        self._asset_loader: FileLoader = FileLoader()
 
         # TexturesMaster attributes:
         self._texture_sources: dict = {

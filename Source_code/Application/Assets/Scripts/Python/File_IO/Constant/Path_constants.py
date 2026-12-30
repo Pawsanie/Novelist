@@ -1,7 +1,7 @@
 from copy import deepcopy
 from os.path import join, abspath
 """
-Contains code responsible for file path constants.
+Contains code responsible for File I/O path constants.
 """
 
 ROOT_PATH: str = abspath(__file__) \

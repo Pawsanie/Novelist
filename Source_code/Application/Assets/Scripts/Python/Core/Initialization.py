@@ -1,7 +1,7 @@
 from .Settings_Keeper import SettingsKeeper
 from ..SaveLoad_system.Save_Keeper import SaveKeeper
 from ..Stage_Director.Scene_Validator import SceneValidator
-from ..Render.Texture_Master import TexturesMaster
+from ..Assets_master.Backend.Facade.Texture_master_facade import TexturesMaster
 """
 Initialization part of main application layer objects.
 """

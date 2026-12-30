@@ -135,7 +135,9 @@ class FileLoader(SingletonPattern):
                 join(
                     ROOT_PATH,
                     Localisation_PATH_PART,
-                    *path
+                    self._convert_path(
+                        path
+                    )
                 )
             }.{
                 CSV_FORMAT

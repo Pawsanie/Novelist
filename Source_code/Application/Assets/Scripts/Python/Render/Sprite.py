@@ -1,8 +1,6 @@
 from random import randint
 
-from pygame import Surface, time, transform
-
-from .Texture_Master import TexturesMaster
+from ..Assets_master.Backend.Facade.Texture_master_facade import TexturesMaster
 # Lazy import:
 # from ..GamePlay.Scene_Validator import SceneValidator
 """

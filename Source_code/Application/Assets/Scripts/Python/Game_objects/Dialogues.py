@@ -1,11 +1,11 @@
 from pygame import font, Surface
 
-from ..Loader import FileLoader
+from ..File_IO import FileLoader
 from .Background import Background
 from ..Core.Settings_Keeper import SettingsKeeper
 from ..User_Interface.UI_Text_Canvas import TextCanvas
 from ..Fundamentals.Patterns.Pattern_Singleton import SingletonPattern
-from ..Render.Texture_Master import TexturesMaster
+from ..Assets_master.Backend.Facade.Texture_master_facade import TexturesMaster
 from ..Render.Sprite import Sprite
 # Lazy import:
 # from ..GamePlay.Scene_Validator import SceneValidator

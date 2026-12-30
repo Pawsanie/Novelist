@@ -7,7 +7,7 @@ from ...File_IO import FileLoader
 from ...Game_objects.Background import Background
 from ...Core.Settings_Keeper import SettingsKeeper
 from ...Render.Sprite import Sprite
-from ...Render.Texture_Master import TexturesMaster
+from ...Assets_master.Backend.Facade.Texture_master_facade import TexturesMaster
 """
 Contents code for user interface buttons.
 Path of code of user interface buttons in 'UI_buttons_calculations.py' file...
