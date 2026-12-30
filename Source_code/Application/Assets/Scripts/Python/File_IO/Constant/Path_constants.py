@@ -4,29 +4,28 @@ from os.path import join, abspath
 Contains code responsible for File I/O path constants.
 """
 
+# Assets root path:
 ROOT_PATH: str = abspath(__file__) \
     .replace(
         join(
-            *(
-                'Scripts', 'Python', 'Loader', 'Constant', 'File_formats_constants.py'
-            )
+            'Scripts', 'Python', 'Loader', 'Constant', 'File_formats_constants.py'
         ),
         ''
     )
+
+# Config master paths:
 INI_PATH_PART: str = join(
-    *(
-        "Scripts", "INI"
-    )
+    "Scripts", "INI"
 )
+JSON_PATH_PART: str = join(
+    "Scripts", "Json"
+)
+
+# Parts of assets paths:
 Localisation_PATH_PART: str = "Localisation"
 FONT_PATH_PART: str = "Fonts"
 IMAGES_PATH_PART: str = "Images"
 SOUNDS_PATH_PART: str = "Sounds"
-JSON_PATH_PART: str = join(
-    *(
-        "Scripts", "Json"
-    )
-)
 
 # Protecting constants from being overwritten at runtime:
 __all__: tuple[str] = (
