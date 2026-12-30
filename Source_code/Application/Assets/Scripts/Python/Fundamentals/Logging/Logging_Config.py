@@ -43,17 +43,19 @@ def text_for_logging(
     :param log_text: Arbitrary text for logging.
     :param log_error: Custom or standard Exception object.
     """
-    if log_error is not None:
-        log_error: str = f"\nRaise: {repr(log_error)}"
-    else:
-        log_error: str = ""
-    return \
-        f"{'=' * 52}"\
-        f"{log_error}"\
-        f"\n{log_text}"\
-        f"\n{'-' * 52}"\
-        f"\n{format_exc()}"\
+    return (
+        f"{'=' * 52}"
+        
+        f"\nRaise: {repr(log_error)}"
+        if log_error is not None
+        else ""
+        f"\n{log_text}"
+        
+        f"\n{'-' * 52}"
+        f"\n{format_exc()}"
+        
         f"\n{'=' * 52}\n\n"
+    )
 
 
 def error_logger(function: Callable):
