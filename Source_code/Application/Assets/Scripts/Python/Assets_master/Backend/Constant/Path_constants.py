@@ -5,8 +5,8 @@ Contains code responsible for Assets Master backend path constants.
 """
 
 # Image paths:
-UI_TEXTURE_COLLECTION_CONFIG: str = join(
-    "Scripts", "Json", "User_Interface", "ui_sprites"
+TEXTURES_COLLECTION_CONFIG: str = join(
+    "Scripts", "Json", "Textures", "texture_catalog"
 )
 
 # Protecting constants from being overwritten at runtime:

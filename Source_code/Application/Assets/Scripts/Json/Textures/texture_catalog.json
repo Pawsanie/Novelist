@@ -1,0 +1,30 @@
+{
+  "Textures": {
+    "Backgrounds": [
+      "blank"
+    ],
+
+    "Characters" : [
+      "blank",
+      "blank_pink"
+    ]
+  },
+
+  "User_Interface": {
+    "Buttons": [
+      "ui_long_menu_buttons",
+      "ui_short_menu_buttons",
+      "vn_dialogues_choice_button",
+      "vn_fast_forward",
+      "vn_game_menu",
+      "vn_hide_interface",
+      "vn_next_scene",
+      "vn_past_scene"
+    ],
+
+    "Text_Canvas": [
+      "text_frame",
+      "text_speech"
+    ]
+  }
+}
