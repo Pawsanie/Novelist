@@ -13,9 +13,9 @@ def fill_texture(
     """
     Fill Pygame low-level Surface object by RGB color.
     :param texture: Low-level Pygame Surface object.
-    :param red: Red RGB integer value.
-    :param green: Green RGB integer value.
-    :param blue: Blue RGB integer value.
+    :param red: An integer from 0 to 255 that determines redness.
+    :param green: An integer from 0 to 255 that specifies green.
+    :param blue: An integer from 0 to 255 that determines the blueness.
     """
     texture.fill(
         color=(
