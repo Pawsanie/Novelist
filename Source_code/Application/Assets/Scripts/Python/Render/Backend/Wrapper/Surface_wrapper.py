@@ -1,4 +1,4 @@
-from pygame import Surface
+from pygame import Surface, SRCALPHA
 from pygame.transform import scale, smoothscale
 """
 Contains code responsible for Surface wrapper.
@@ -8,7 +8,8 @@ Contains code responsible for Surface wrapper.
 def create_surface(
         *,
         width: int = 0,
-        height: int = 0
+        height: int = 0,
+        alpha_channel: bool = False
 ) -> Surface:
     """
     Crate low-level Pygame Surface for Sprite.
@@ -16,12 +17,14 @@ def create_surface(
                   0 by default.
     :param height: New Surface pixel height.
                   0 by default.
+    :param alpha_channel: Alpha channel Texture support status.
     """
     return Surface(
         size=(
             width,
             height
-        )
+        ),
+        flags=SRCALPHA if alpha_channel else 0
     )
 
 

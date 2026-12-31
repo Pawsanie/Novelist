@@ -36,7 +36,8 @@ class SurfaceBridge:
         """
         self._instance: SurfaceProtocol = create_surface(
             width=width,
-            height=height
+            height=height,
+            alpha_channel=True
         )
 
         if texture_data:
@@ -93,10 +94,11 @@ class SurfaceBridge:
                                    Y
         """
         apply_texture(
-            texture=
-            surface.get_texture()
-            if type(surface).__name__ == self.__class__.__name__
-            else surface,
+            texture=(
+                surface.get_texture()
+                if type(surface).__name__ == self.__class__.__name__
+                else surface
+            ),
             surface=self._instance,
             coordinates=coordinates
         )
